@@ -43,7 +43,7 @@ Here is an example of a simple entity **tax.json**.
 	"schema": null
 }
 ```
-The objects handle by this entity will have the following format
+The objects handled by this entity will have the following format:
 
 ```json
 {
@@ -54,27 +54,27 @@ The objects handle by this entity will have the following format
 ```
 ### Entity Attributes
 
-Below you will find the detail of each of the attributes to configure the entities for the platformwith examples.
+Below you will find the detail of each of the attributes to configure the entities for the platform with examples.
 
 #### name
 Each entity will have a unique name mark as an attribute, is recommended that the name attribute be the same that of the file.
 
 #### path
-Path to access the defined entity and execute the services, it's also recommended that the matches the name of the file and the attribute name.
+Path to access the defined entity and execute the services. It's also recommended that matches file name and attribute name.
 
-<!--R1 , it should have the syntax: /path/:variable/path1/ where you might have any numbers of paths an variables but it should end on the name of the entity as a thumb rule. For instance if we want to have a "call" entity we might use /accounts/:accountid/calls, please take note that it ends with the name of the entity this is not a obligation but it will make the syntax of the entity works semathically. -->
+<!--R1 , it should have the syntax: /path/:variable/path1/ where you might have any numbers of paths an variables but it should end on the name of the entity as a rule of thumb. For instance, if we want to have a "call" entity we might use /accounts/:accountid/calls, please take note that ending with the name of the entity  is not mandatory but it will make the syntax of the entity works more semantically. -->
 
 ##### table
-Indicates the table to be used to interact when the services are called.
-The table will be used as the base for the queries and to this table the modifications will be performed.
+Indicates the table to be used to interact with when the services are called.
+The table will be used as the base for the queries and also the modifications will be performed on that table.
 
 
 #### pk
-This field indicates the primary key of the entity (on the table) and is mandatory.
-The importance of this field is presented when performing modifications or inserts services.
+This field indicates the primary key of the entity (on the table) and it is mandatory.
+The importance of this field is presented when performing modifications or insertion services.
 
 #### fk
-It will define all the foreing keys that are related to this entity, this FK will have different behaviours depending on the configuration.
+It will define all the foreign keys that are related to this entity, this FK will have different behaviours depending on the configuration.
 Basically each fk defines a relation with other tables when executing the services.
 
 * **relation** field@table, determines the field and table of the FK to be used when the performing the join 
@@ -82,9 +82,9 @@ Basically each fk defines a relation with other tables when executing the servic
 * **type**  determines if the value used to insert or update should come from the OBJECT or from the URL.
 * **value** value to be used to insert or update
 * **jointype** determines the type of JOIN to use, default INNER
-* **source** determines other table to do the JOIN, against **relation** table, insted of the entity table
+* **source** determines other table to do the JOIN, against **relation** table, instead of the entity table
 * **alias** used to give the table on **relation** another name
-* **comparator** comparator to use on the JOIN, defaul **=**
+* **comparator** comparator to use on the JOIN, default **=**
 * **sql** extra field to use when using security on updates
 
 <!--TODO complete sql-->
